@@ -38,7 +38,7 @@
     "highlight.js": "^10.7.2",
     "husky": "^6.0.0",
     "lint-staged": "^10.5.4",
-    "next": "^13",
+    "next": "^14",
     "postcss": "^8.4.32",
     "prettier": "^3.1.1",
     "prettier-plugin-tailwindcss": "^0.5.9",
