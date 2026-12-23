@@ -68,5 +68,5 @@ interface PostMetadata {
         .join("")}
   </urlset>`.trim();
 
-  await writeFile("./out/sitemap.xml", xml);
+  await writeFile("./build/client/sitemap.xml", xml);
 })();

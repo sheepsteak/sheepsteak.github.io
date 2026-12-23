@@ -92,6 +92,6 @@ interface PostMetadata {
     </channel>
   </rss>`;
 
-  await mkdir("./out/feed");
-  await writeFile("./out/feed/index.xml", xml);
+  await mkdir("./build/client/feed", { recursive: true });
+  await writeFile("./build/client/feed/index.xml", xml);
 })();

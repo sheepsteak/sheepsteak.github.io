@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { useRouter } from "next/router";
 import type { FC, PropsWithChildren } from "react";
+import { Link, useLocation } from "react-router";
 
 type Props = PropsWithChildren<{
   exact?: boolean;
@@ -8,18 +7,16 @@ type Props = PropsWithChildren<{
 }>;
 
 export const NavLink: FC<Props> = ({ children, exact, href }) => {
-  const router = useRouter();
+  const { pathname } = useLocation();
 
-  const isActive = exact
-    ? router.pathname === href
-    : router.pathname.startsWith(href);
+  const isActive = exact ? pathname === href : pathname.startsWith(href);
 
   return (
     <Link
       className={`p-2 text-xl ${
         isActive ? "bg-black text-yellow-300" : "bg-yellow-300"
       }`}
-      href={href}>
+      to={href}>
       {children}
     </Link>
   );

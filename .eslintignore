@@ -1,3 +1,4 @@
 node_modules/
-.next/
+.react-router/
+build/
 out/

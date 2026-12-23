@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { FC } from "react";
+import { Link } from "react-router";
 import { Content } from "./content";
 import { NavLink } from "./nav-link";
 
@@ -11,7 +11,7 @@ interface Props {
 export const Header: FC<Props> = ({ subtitle, title }) => (
   <header className="bg-yellow-300">
     <Content>
-      <Link href="/" className="text-4xl font-bold">
+      <Link to="/" className="text-4xl font-bold">
         CHRIS SHEPHERD
       </Link>
       <nav className="mt-4" role="navigation">
