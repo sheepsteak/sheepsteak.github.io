@@ -10,7 +10,7 @@
     "url": "https://github.com/sheepsteak/sheepsteak.github.io.git"
   },
   "scripts": {
-    "build": "react-router build && tsx ./make-404.ts",
+    "build": "react-router build && node ./make-404.ts",
     "dev": "react-router dev",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -56,7 +56,6 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.0.0",
     "tailwindcss": "^3.4.19",
-    "tsx": "^4.7.0",
     "typescript": "^5.9.3",
     "unified": "^11.0.4",
     "vfile-matter": "^5.0.0",
