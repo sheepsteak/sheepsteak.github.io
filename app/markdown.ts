@@ -1,3 +1,5 @@
+import type { VFile } from "vfile";
+
 import rehypeClassNames from "rehype-class-names";
 import rehypeHighlight from "rehype-highlight";
 import rehypeStringify from "rehype-stringify";
@@ -6,12 +8,11 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import type { VFile } from "vfile";
 import { matter } from "vfile-matter";
 
 export type MarkdownToHTMLResult =
-  | { ok: true; data: Record<string, unknown>; html: string }
-  | { ok: false; error: Error };
+  | { data: Record<string, unknown>; html: string; ok: true }
+  | { error: Error; ok: false };
 
 export const markdownToHTML = async (
   markdown: string,

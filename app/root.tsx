@@ -1,6 +1,7 @@
+import type { ReactNode } from "react";
+
 import gruvboxDarkHighlightStyles from "highlight.js/styles/gruvbox-dark.css?url";
 import gruvboxLightHighlightStyles from "highlight.js/styles/gruvbox-light.css?url";
-import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
   Links,
@@ -10,31 +11,28 @@ import {
   ScrollRestoration,
   useRouteError,
 } from "react-router";
+
 import { Analytics } from "./analytics";
 import globalStyles from "./styles/global.css?url";
 
-export function links() {
-  return [
-    { rel: "stylesheet", href: globalStyles },
-    {
-      id: "highlight-light",
-      rel: "stylesheet",
-      href: gruvboxLightHighlightStyles,
-    },
-    {
-      id: "highlight-dark",
-      rel: "stylesheet",
-      href: gruvboxDarkHighlightStyles,
-      media: "not all",
-    },
-    { rel: "shortcut icon", href: "/images/favicon.png", type: "image/png" },
-    {
-      rel: "alternate",
-      type: "application/rss+xml",
-      title: "RSS",
-      href: "http://feeds.feedburner.com/chrisshepherd",
-    },
-  ];
+export default function App() {
+  return <Outlet />;
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+  const message = isRouteErrorResponse(error)
+    ? `${error.status} ${error.statusText}`
+    : error instanceof Error
+      ? error.message
+      : "An unexpected error occurred.";
+
+  return (
+    <main className="mx-auto max-w-lg px-3 py-6 md:max-w-3xl md:px-6">
+      <h1 className="text-4xl font-bold">Something went wrong</h1>
+      <p className="mt-4">{message}</p>
+    </main>
+  );
 }
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -42,7 +40,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta content="width=device-width, initial-scale=1" name="viewport" />
         <Meta />
         <Links />
         <script
@@ -83,22 +81,26 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-export default function App() {
-  return <Outlet />;
-}
-
-export function ErrorBoundary() {
-  const error = useRouteError();
-  const message = isRouteErrorResponse(error)
-    ? `${error.status} ${error.statusText}`
-    : error instanceof Error
-      ? error.message
-      : "An unexpected error occurred.";
-
-  return (
-    <main className="mx-auto max-w-lg px-3 py-6 md:max-w-3xl md:px-6">
-      <h1 className="text-4xl font-bold">Something went wrong</h1>
-      <p className="mt-4">{message}</p>
-    </main>
-  );
+export function links() {
+  return [
+    { href: globalStyles, rel: "stylesheet" },
+    {
+      href: gruvboxLightHighlightStyles,
+      id: "highlight-light",
+      rel: "stylesheet",
+    },
+    {
+      href: gruvboxDarkHighlightStyles,
+      id: "highlight-dark",
+      media: "not all",
+      rel: "stylesheet",
+    },
+    { href: "/images/favicon.png", rel: "shortcut icon", type: "image/png" },
+    {
+      href: "http://feeds.feedburner.com/chrisshepherd",
+      rel: "alternate",
+      title: "RSS",
+      type: "application/rss+xml",
+    },
+  ];
 }

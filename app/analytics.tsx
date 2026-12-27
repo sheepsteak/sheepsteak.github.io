@@ -13,24 +13,6 @@ declare global {
 let loadInsights: Promise<void> | undefined;
 let insightsInitialized = false;
 
-function loadInsightsScript() {
-  if (window.insights) {
-    return Promise.resolve();
-  }
-
-  if (!loadInsights) {
-    loadInsights = new Promise((resolve) => {
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = "https://getinsights.io/js/insights.js";
-      script.addEventListener("load", () => resolve(), { once: true });
-      document.head.append(script);
-    });
-  }
-
-  return loadInsights;
-}
-
 export function Analytics() {
   const { pathname } = useLocation();
 
@@ -50,4 +32,22 @@ export function Analytics() {
   }, [pathname]);
 
   return null;
+}
+
+function loadInsightsScript() {
+  if (window.insights) {
+    return Promise.resolve();
+  }
+
+  if (!loadInsights) {
+    loadInsights = new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://getinsights.io/js/insights.js";
+      script.addEventListener("load", () => resolve(), { once: true });
+      document.head.append(script);
+    });
+  }
+
+  return loadInsights;
 }

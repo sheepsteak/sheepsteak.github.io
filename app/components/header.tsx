@@ -1,9 +1,32 @@
 import { Link } from "react-router";
+
 import type { ThemePreference } from "../contexts/theme";
 
 interface Props {
   chooseTheme: (value: ThemePreference) => void;
-  preference: ThemePreference | null;
+  preference: null | ThemePreference;
+}
+
+export function Header(props: Props) {
+  return (
+    <header className="shrink-0 border-b-2 border-border-strong">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 md:px-8">
+        <Link
+          className="text-xl font-black tracking-tight text-highlight"
+          to="/">
+          CHRIS SHEPHERD
+        </Link>
+        <nav
+          aria-label="Main navigation"
+          className="flex gap-4 text-sm font-bold uppercase tracking-widest text-muted-foreground">
+          <Link to="/">Home</Link>
+          <Link to="/posts">Posts</Link>
+          <Link to="/about">About</Link>
+        </nav>
+        <ThemeSelector {...props} />
+      </div>
+    </header>
+  );
 }
 
 function ThemeIcon({ theme }: { theme: ThemePreference }) {
@@ -69,12 +92,12 @@ function ThemeSelector({ chooseTheme, preference }: Props) {
         <button
           aria-label={`${theme[0].toUpperCase()}${theme.slice(1)} theme`}
           aria-pressed={preference === theme}
-          data-theme-control={theme}
           className={`rounded-md p-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
             preference === theme
               ? "bg-accent text-accent-foreground"
               : "text-muted-foreground hover:bg-muted/20"
           }`}
+          data-theme-control={theme}
           key={theme}
           onClick={() => chooseTheme(theme)}
           title={`${theme[0].toUpperCase()}${theme.slice(1)} theme`}
@@ -83,27 +106,5 @@ function ThemeSelector({ chooseTheme, preference }: Props) {
         </button>
       ))}
     </div>
-  );
-}
-
-export function Header(props: Props) {
-  return (
-    <header className="shrink-0 border-b-2 border-border-strong">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 md:px-8">
-        <Link
-          className="text-xl font-black tracking-tight text-highlight"
-          to="/">
-          CHRIS SHEPHERD
-        </Link>
-        <nav
-          aria-label="Main navigation"
-          className="flex gap-4 text-sm font-bold uppercase tracking-widest text-muted-foreground">
-          <Link to="/">Home</Link>
-          <Link to="/posts">Posts</Link>
-          <Link to="/about">About</Link>
-        </nav>
-        <ThemeSelector {...props} />
-      </div>
-    </header>
   );
 }

@@ -1,7 +1,9 @@
 import { useLoaderData } from "react-router";
+
+import type { Route } from "./+types/post";
+
 import { ArticleContent } from "../components/article-content";
 import { getPost } from "../site-data";
-import type { Route } from "./+types/post";
 
 export async function loader({ params }: Route.LoaderArgs) {
   if (!params.slug) {

@@ -1,37 +1,20 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-export type ThemePreference = "system" | "light" | "dark";
+export type ThemePreference = "dark" | "light" | "system";
 
 interface ThemeContextValue {
-  dark: boolean;
-  preference: ThemePreference | null;
   chooseTheme: (value: ThemePreference) => void;
+  dark: boolean;
+  preference: null | ThemePreference;
 }
 
 interface ThemeState {
-  preference: ThemePreference | null;
+  preference: null | ThemePreference;
   systemDark: boolean;
 }
 
-const ThemeContext = createContext<ThemeContextValue | null>(null);
+const ThemeContext = createContext<null | ThemeContextValue>(null);
 const themeStorageKey = "theme";
-
-function readThemePreference(): ThemePreference {
-  try {
-    const value = window.localStorage.getItem(themeStorageKey);
-    return value === "light" || value === "dark" ? value : "system";
-  } catch {
-    return "system";
-  }
-}
-
-export function useSiteTheme() {
-  const theme = useContext(ThemeContext);
-  if (!theme) {
-    throw new Error("useSiteTheme must be used inside ThemeProvider.");
-  }
-  return theme;
-}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [themeState, setThemeState] = useState<ThemeState>(() => ({
@@ -90,8 +73,25 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <ThemeContext.Provider value={{ dark, preference, chooseTheme }}>
+    <ThemeContext.Provider value={{ chooseTheme, dark, preference }}>
       {children}
     </ThemeContext.Provider>
   );
+}
+
+export function useSiteTheme() {
+  const theme = useContext(ThemeContext);
+  if (!theme) {
+    throw new Error("useSiteTheme must be used inside ThemeProvider.");
+  }
+  return theme;
+}
+
+function readThemePreference(): ThemePreference {
+  try {
+    const value = window.localStorage.getItem(themeStorageKey);
+    return value === "light" || value === "dark" ? value : "system";
+  } catch {
+    return "system";
+  }
 }

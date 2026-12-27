@@ -1,9 +1,9 @@
-import { readdir } from "node:fs/promises";
-import path from "node:path";
 import type { Config } from "@react-router/dev/config";
 
+import { readdir } from "node:fs/promises";
+import path from "node:path";
+
 export default {
-  ssr: false,
   async prerender() {
     const postFiles = await readdir("./content/posts");
     const postPaths = postFiles
@@ -20,4 +20,5 @@ export default {
       ...postPaths,
     ];
   },
+  ssr: false,
 } satisfies Config;

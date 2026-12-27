@@ -1,9 +1,10 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+
 import { markdownToHTML } from "./markdown";
 
 export interface Post {
-  intro: string | null;
+  intro: null | string;
   published: string;
   title: string;
 }
@@ -13,73 +14,30 @@ export interface PostContent extends Post {
 }
 
 interface MarkdownPost {
-  filename: string;
   content: string;
+  filename: string;
 }
 
 const postsDirectory = path.resolve("content/posts");
 
-async function readMarkdownPosts(): Promise<MarkdownPost[]> {
-  const filenames = await readdir(postsDirectory);
-  const markdownFiles = filenames.filter((filename) =>
-    filename.endsWith(".md"),
+export async function getAboutPage() {
+  const filename = "about.md";
+  const source = await readFile(
+    path.resolve("content/pages", filename),
+    "utf8",
   );
+  const result = await markdownToHTML(source);
 
-  return Promise.all(
-    markdownFiles.map(async (filename) => ({
-      filename,
-      content: await readFile(path.join(postsDirectory, filename), "utf8"),
-    })),
-  );
-}
-
-function requiredString(
-  value: unknown,
-  field: string,
-  filename: string,
-): string {
-  if (typeof value !== "string") {
-    throw new Error(`Missing ${field} in ${filename}`);
+  if (!result.ok) {
+    throw new Error(`Failed to process ${filename}`, {
+      cause: result.error,
+    });
   }
 
-  return value;
-}
-
-export async function getPosts(): Promise<[string, Post][]> {
-  const source = await readMarkdownPosts();
-  const posts = await Promise.all(
-    source.map(async ({ content, filename }) => {
-      const result = await markdownToHTML(content);
-
-      if (!result.ok) {
-        throw new Error(`Failed to process ${filename}`, {
-          cause: result.error,
-        });
-      }
-
-      const intro = result.data.intro;
-      if (intro != null && typeof intro !== "string") {
-        throw new Error(`Invalid intro in ${filename}`);
-      }
-
-      return [
-        path.basename(filename, ".md"),
-        {
-          intro: intro ?? null,
-          published: new Date(
-            requiredString(result.data.published, "published date", filename),
-          ).toISOString(),
-          title: requiredString(result.data.title, "title", filename),
-        },
-      ] as [string, Post];
-    }),
-  );
-
-  return posts.sort(
-    (left, right) =>
-      new Date(right[1].published).getTime() -
-      new Date(left[1].published).getTime(),
-  );
+  return {
+    content: result.html,
+    title: requiredString(result.data.title, "title", filename),
+  };
 }
 
 export async function getPost(slug: string): Promise<PostContent> {
@@ -119,22 +77,65 @@ export async function getPost(slug: string): Promise<PostContent> {
   };
 }
 
-export async function getAboutPage() {
-  const filename = "about.md";
-  const source = await readFile(
-    path.resolve("content/pages", filename),
-    "utf8",
-  );
-  const result = await markdownToHTML(source);
+export async function getPosts(): Promise<[string, Post][]> {
+  const source = await readMarkdownPosts();
+  const posts = await Promise.all(
+    source.map(async ({ content, filename }) => {
+      const result = await markdownToHTML(content);
 
-  if (!result.ok) {
-    throw new Error(`Failed to process ${filename}`, {
-      cause: result.error,
-    });
+      if (!result.ok) {
+        throw new Error(`Failed to process ${filename}`, {
+          cause: result.error,
+        });
+      }
+
+      const intro = result.data.intro;
+      if (intro != null && typeof intro !== "string") {
+        throw new Error(`Invalid intro in ${filename}`);
+      }
+
+      return [
+        path.basename(filename, ".md"),
+        {
+          intro: intro ?? null,
+          published: new Date(
+            requiredString(result.data.published, "published date", filename),
+          ).toISOString(),
+          title: requiredString(result.data.title, "title", filename),
+        },
+      ] as [string, Post];
+    }),
+  );
+
+  return posts.sort(
+    (left, right) =>
+      new Date(right[1].published).getTime() -
+      new Date(left[1].published).getTime(),
+  );
+}
+
+async function readMarkdownPosts(): Promise<MarkdownPost[]> {
+  const filenames = await readdir(postsDirectory);
+  const markdownFiles = filenames.filter((filename) =>
+    filename.endsWith(".md"),
+  );
+
+  return Promise.all(
+    markdownFiles.map(async (filename) => ({
+      content: await readFile(path.join(postsDirectory, filename), "utf8"),
+      filename,
+    })),
+  );
+}
+
+function requiredString(
+  value: unknown,
+  field: string,
+  filename: string,
+): string {
+  if (typeof value !== "string") {
+    throw new Error(`Missing ${field} in ${filename}`);
   }
 
-  return {
-    content: result.html,
-    title: requiredString(result.data.title, "title", filename),
-  };
+  return value;
 }

@@ -1,9 +1,11 @@
 import type { FC } from "react";
+
 import { Link } from "react-router";
+
 import { Prose } from "./prose";
 
 interface Props {
-  intro: string | null;
+  intro: null | string;
   published: string;
   slug: string;
   title: string;
@@ -11,7 +13,7 @@ interface Props {
 
 const PostTile: FC<Props> = ({ intro, published, slug, title }) => (
   <div>
-    <Link to={`/posts/${slug}`} className="hover:underline">
+    <Link className="hover:underline" to={`/posts/${slug}`}>
       <h3 className="text-balance text-xl font-medium sm:text-2xl lg:text-3xl">
         {title}
       </h3>

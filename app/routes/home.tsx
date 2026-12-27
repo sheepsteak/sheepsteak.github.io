@@ -1,13 +1,6 @@
 import { Link, useLoaderData } from "react-router";
+
 import { getPosts } from "../site-data";
-
-export async function loader() {
-  return { posts: (await getPosts()).slice(0, 5) };
-}
-
-export function meta() {
-  return [{ title: "Chris Shepherd - Home" }];
-}
 
 export default function Home() {
   const { posts } = useLoaderData<typeof loader>();
@@ -73,4 +66,12 @@ export default function Home() {
       </section>
     </main>
   );
+}
+
+export async function loader() {
+  return { posts: (await getPosts()).slice(0, 5) };
+}
+
+export function meta() {
+  return [{ title: "Chris Shepherd - Home" }];
 }

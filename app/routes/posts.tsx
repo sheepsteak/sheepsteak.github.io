@@ -1,4 +1,5 @@
 import { Link, useLoaderData } from "react-router";
+
 import { getPosts } from "../site-data";
 
 export async function loader() {

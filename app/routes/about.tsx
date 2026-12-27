@@ -1,15 +1,9 @@
 import { useLoaderData } from "react-router";
-import { ArticleContent } from "../components/article-content";
-import { getAboutPage } from "../site-data";
+
 import type { Route } from "./+types/about";
 
-export async function loader() {
-  return getAboutPage();
-}
-
-export function meta({ loaderData }: Route.MetaArgs) {
-  return [{ title: `Chris Shepherd - ${loaderData?.title ?? "About"}` }];
-}
+import { ArticleContent } from "../components/article-content";
+import { getAboutPage } from "../site-data";
 
 export default function About() {
   const { content, title } = useLoaderData<typeof loader>();
@@ -29,4 +23,12 @@ export default function About() {
       </div>
     </main>
   );
+}
+
+export async function loader() {
+  return getAboutPage();
+}
+
+export function meta({ loaderData }: Route.MetaArgs) {
+  return [{ title: `Chris Shepherd - ${loaderData?.title ?? "About"}` }];
 }

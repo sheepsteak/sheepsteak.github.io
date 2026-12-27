@@ -2,15 +2,6 @@ import { getPosts } from "../site-data";
 
 const siteUrl = "https://chrisshepherd.me";
 
-function escapeXml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
-}
-
 export async function loader() {
   const posts = await getPosts();
   const latestPostDate = new Date(
@@ -44,4 +35,13 @@ ${posts
       "Content-Type": "application/rss+xml; charset=utf-8",
     },
   });
+}
+
+function escapeXml(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
 }

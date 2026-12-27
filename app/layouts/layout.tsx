@@ -11,7 +11,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 function SiteLayout({ children }: { children: React.ReactNode }) {
-  const { preference, chooseTheme } = useSiteTheme();
+  const { chooseTheme, preference } = useSiteTheme();
 
   return (
     <div className="flex flex-1 flex-col bg-background text-foreground">
