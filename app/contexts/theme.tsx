@@ -4,12 +4,17 @@ export type ThemePreference = "system" | "light" | "dark";
 
 interface ThemeContextValue {
   dark: boolean;
-  preference: ThemePreference;
+  preference: ThemePreference | null;
   chooseTheme: (value: ThemePreference) => void;
 }
 
+interface ThemeState {
+  preference: ThemePreference | null;
+  systemDark: boolean;
+}
+
 const ThemeContext = createContext<ThemeContextValue | null>(null);
-const themeStorageKey = "sheepsteak-theme";
+const themeStorageKey = "theme";
 
 function readThemePreference(): ThemePreference {
   try {
@@ -29,15 +34,29 @@ export function useSiteTheme() {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [preference, setPreference] = useState<ThemePreference>("system");
-  const [systemDark, setSystemDark] = useState(false);
-  const dark = preference === "dark" || (preference === "system" && systemDark);
+  const [themeState, setThemeState] = useState<ThemeState>(() => ({
+    preference: null,
+    systemDark:
+      typeof document !== "undefined" &&
+      document.documentElement.dataset.theme === "dark",
+  }));
+  const { preference, systemDark } = themeState;
+  const dark = preference === "dark" || (preference !== "light" && systemDark);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-color-scheme: dark)");
-    const updateSystemTheme = () => setSystemDark(query.matches);
-    setPreference(readThemePreference());
-    updateSystemTheme();
+    const updateSystemTheme = () => {
+      setThemeState((current) => ({
+        ...current,
+        systemDark: query.matches,
+      }));
+    };
+    const preference = readThemePreference();
+    document.documentElement.dataset.themePreference = preference;
+    setThemeState({
+      preference,
+      systemDark: query.matches,
+    });
     query.addEventListener("change", updateSystemTheme);
     return () => query.removeEventListener("change", updateSystemTheme);
   }, []);
@@ -66,7 +85,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Keep the current choice for this visit if storage is unavailable.
     }
-    setPreference(value);
+    document.documentElement.dataset.themePreference = value;
+    setThemeState((current) => ({ ...current, preference: value }));
   }
 
   return (

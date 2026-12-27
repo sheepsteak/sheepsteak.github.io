@@ -35,6 +35,13 @@
     --border-strong: 46 43% 93% / 20%;
   }
 
+  :root[data-theme-preference="light"] [data-theme-control="light"],
+  :root[data-theme-preference="dark"] [data-theme-control="dark"],
+  :root[data-theme-preference="system"] [data-theme-control="system"] {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--accent-foreground));
+  }
+
   html {
     @apply bg-background text-foreground;
   }

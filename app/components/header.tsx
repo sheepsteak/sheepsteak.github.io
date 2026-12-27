@@ -3,7 +3,7 @@ import type { ThemePreference } from "../contexts/theme";
 
 interface Props {
   chooseTheme: (value: ThemePreference) => void;
-  preference: ThemePreference;
+  preference: ThemePreference | null;
 }
 
 function ThemeIcon({ theme }: { theme: ThemePreference }) {
@@ -69,6 +69,7 @@ function ThemeSelector({ chooseTheme, preference }: Props) {
         <button
           aria-label={`${theme[0].toUpperCase()}${theme.slice(1)} theme`}
           aria-pressed={preference === theme}
+          data-theme-control={theme}
           className={`rounded-md p-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${
             preference === theme
               ? "bg-accent text-accent-foreground"
