@@ -1,4 +1,5 @@
-import highlightStyles from "highlight.js/styles/solarized-light.css?url";
+import gruvboxDarkHighlightStyles from "highlight.js/styles/gruvbox-dark.css?url";
+import gruvboxLightHighlightStyles from "highlight.js/styles/gruvbox-light.css?url";
 import type { ReactNode } from "react";
 import {
   isRouteErrorResponse,
@@ -9,13 +10,23 @@ import {
   ScrollRestoration,
   useRouteError,
 } from "react-router";
-import globalStyles from "../src/styles/global.css?url";
 import { Analytics } from "./analytics";
+import globalStyles from "./styles/global.css?url";
 
 export function links() {
   return [
     { rel: "stylesheet", href: globalStyles },
-    { rel: "stylesheet", href: highlightStyles },
+    {
+      id: "highlight-light",
+      rel: "stylesheet",
+      href: gruvboxLightHighlightStyles,
+    },
+    {
+      id: "highlight-dark",
+      rel: "stylesheet",
+      href: gruvboxDarkHighlightStyles,
+      media: "not all",
+    },
     { rel: "shortcut icon", href: "/images/favicon.png", type: "image/png" },
     {
       rel: "alternate",
@@ -35,7 +46,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="flex min-h-dvh flex-col">
         {children}
         <Analytics />
         <ScrollRestoration />

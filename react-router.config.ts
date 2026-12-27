@@ -10,6 +10,14 @@ export default {
       .filter((file) => file.endsWith(".md"))
       .map((file) => `/posts/${path.basename(file, ".md")}`);
 
-    return ["/", "/about", "/posts", "/404", ...postPaths];
+    return [
+      "/",
+      "/about",
+      "/posts",
+      "/404",
+      "/feed/index.xml",
+      "/sitemap.xml",
+      ...postPaths,
+    ];
   },
 } satisfies Config;

@@ -17,7 +17,7 @@ const PostTile: FC<Props> = ({ intro, published, slug, title }) => (
       </h3>
     </Link>
     <time
-      className="mt-3 inline-block text-xs uppercase text-gray-500 sm:text-sm lg:text-base"
+      className="mt-3 inline-block text-xs uppercase text-muted-foreground sm:text-sm lg:text-base"
       dateTime={published}>
       {new Date(published).toLocaleDateString("en-gb", {
         day: "numeric",

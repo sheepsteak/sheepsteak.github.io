@@ -26,13 +26,13 @@ export const markdownToHTML = async (
         matter(file);
       })
       .use(remarkGfm)
-      .use(remarkRehype)
+      .use(remarkRehype, { allowDangerousHtml: true })
       // @ts-expect-error issue with types
       .use(rehypeClassNames, {
         pre: "not-prose",
       })
       .use(rehypeHighlight)
-      .use(rehypeStringify)
+      .use(rehypeStringify, { allowDangerousHtml: true })
       .process(markdown);
   } catch (error) {
     return {

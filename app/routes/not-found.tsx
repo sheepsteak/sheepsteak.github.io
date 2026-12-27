@@ -1,6 +1,4 @@
 import { Link } from "react-router";
-import { Content } from "../../src/components/content";
-import { Layout } from "../../src/components/layout";
 
 export function meta() {
   return [{ title: "Chris Shepherd - Page not found" }];
@@ -8,12 +6,15 @@ export function meta() {
 
 export default function NotFound() {
   return (
-    <Layout title="Page not found">
-      <Content>
-        <p>
-          This page does not exist. Return to the <Link to="/">home page</Link>.
-        </p>
-      </Content>
-    </Layout>
+    <main className="mx-auto min-h-[50vh] max-w-6xl px-4 py-16 md:px-8">
+      <h1 className="text-5xl font-black">Page not found</h1>
+      <p className="mt-8 text-lg">
+        This page does not exist. Return to the{" "}
+        <Link className="font-bold underline" to="/">
+          home page
+        </Link>
+        .
+      </p>
+    </main>
   );
 }

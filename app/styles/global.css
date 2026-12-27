@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --background: 51 90% 63%;
+    --foreground: 60 8% 8%;
+    --primary: 51 90% 63%;
+    --primary-foreground: 60 8% 8%;
+    --accent: 60 8% 8%;
+    --accent-foreground: 51 90% 63%;
+    --muted: 51 42% 52%;
+    --muted-foreground: 60 8% 25%;
+    --link: 47 100% 17%;
+    --highlight: 60 8% 8%;
+    --border: 60 8% 8%;
+    --border-strong: 60 8% 8%;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: 51 50% 16%;
+    --foreground: 46 43% 93%;
+    --primary: 51 90% 63%;
+    --primary-foreground: 51 50% 16%;
+    --accent: 51 90% 63%;
+    --accent-foreground: 51 50% 16%;
+    --muted: 51 32% 22%;
+    --muted-foreground: 46 20% 78%;
+    --link: 51 90% 63%;
+    --highlight: 51 90% 63%;
+    --border: 46 43% 93%;
+    --border-strong: 46 43% 93% / 20%;
+  }
+
+  html {
+    @apply bg-background text-foreground;
+  }
+}

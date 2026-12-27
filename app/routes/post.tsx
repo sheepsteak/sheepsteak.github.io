@@ -1,7 +1,5 @@
 import { useLoaderData } from "react-router";
-import { Content } from "../../src/components/content";
-import { Layout } from "../../src/components/layout";
-import { Prose } from "../../src/components/prose";
+import { ArticleContent } from "../components/article-content";
 import { getPost } from "../site-data";
 import type { Route } from "./+types/post";
 
@@ -21,9 +19,9 @@ export default function Post() {
   const { content, published, title } = useLoaderData<typeof loader>();
 
   return (
-    <Layout
-      subtitle={
-        <p className="font-bold uppercase max-md:text-sm">
+    <main className="mx-auto max-w-6xl px-4 pb-16 md:px-8">
+      <header className="border-b-2 border-border-strong py-16">
+        <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-highlight">
           <time dateTime={published}>
             {new Date(published).toLocaleDateString("en-gb", {
               day: "numeric",
@@ -32,11 +30,13 @@ export default function Post() {
             })}
           </time>
         </p>
-      }
-      title={title}>
-      <Content>
-        <Prose>{content}</Prose>
-      </Content>
-    </Layout>
+        <h1 className="max-w-5xl text-5xl font-black leading-[0.95] tracking-[-0.06em] sm:text-7xl">
+          {title}
+        </h1>
+      </header>
+      <div className="py-8 md:py-16">
+        <ArticleContent>{content}</ArticleContent>
+      </div>
+    </main>
   );
 }

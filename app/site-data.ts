@@ -1,6 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-import { markdownToHTML } from "../src/markdown";
+import { markdownToHTML } from "./markdown";
 
 export interface Post {
   intro: string | null;

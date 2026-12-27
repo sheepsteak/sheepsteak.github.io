@@ -14,7 +14,9 @@ export const NavLink: FC<Props> = ({ children, exact, href }) => {
   return (
     <Link
       className={`p-2 text-xl ${
-        isActive ? "bg-black text-yellow-300" : "bg-yellow-300"
+        isActive
+          ? "bg-accent text-accent-foreground"
+          : "bg-primary text-primary-foreground"
       }`}
       to={href}>
       {children}
