@@ -10,9 +10,7 @@
     "url": "https://github.com/sheepsteak/sheepsteak.github.io.git"
   },
   "scripts": {
-    "build": "react-router build && npm run build:feed && npm run build:sitemap && tsx ./make-404.ts",
-    "build:feed": "tsx ./make-feed.ts",
-    "build:sitemap": "tsx ./make-sitemap.ts",
+    "build": "react-router build && tsx ./make-404.ts",
     "dev": "react-router dev",
     "lint": "eslint .",
     "preview": "vite preview",
