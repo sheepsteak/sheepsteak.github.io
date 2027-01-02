@@ -12,7 +12,6 @@ import {
   useRouteError,
 } from "react-router";
 
-import { Analytics } from "./analytics";
 import globalStyles from "./styles/global.css?url";
 
 export default function App() {
@@ -73,7 +72,6 @@ export function Layout({ children }: { children: ReactNode }) {
       </head>
       <body className="flex min-h-dvh flex-col">
         {children}
-        <Analytics />
         <ScrollRestoration />
         <Scripts />
       </body>

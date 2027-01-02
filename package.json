@@ -21,6 +21,8 @@
     "node": "^26.0.0"
   },
   "dependencies": {
+    "@posthog/react": "^1.11.4",
+    "posthog-js": "^1.469.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-router": "^8.5.5"

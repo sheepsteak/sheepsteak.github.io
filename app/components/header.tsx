@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { Link } from "react-router";
 
 import type { ThemePreference } from "../contexts/theme";
@@ -83,6 +84,8 @@ function ThemeIcon({ theme }: { theme: ThemePreference }) {
 }
 
 function ThemeSelector({ chooseTheme, preference }: Props) {
+  const posthog = usePostHog();
+
   return (
     <div
       aria-label="Color theme"
@@ -99,7 +102,13 @@ function ThemeSelector({ chooseTheme, preference }: Props) {
           }`}
           data-theme-control={theme}
           key={theme}
-          onClick={() => chooseTheme(theme)}
+          onClick={() => {
+            posthog.capture("theme_changed", {
+              previous_theme: preference,
+              theme,
+            });
+            chooseTheme(theme);
+          }}
           title={`${theme[0].toUpperCase()}${theme.slice(1)} theme`}
           type="button">
           <ThemeIcon theme={theme} />
